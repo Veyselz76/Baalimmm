@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veysel ❤️ Elif</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1b1f3b,#050816);
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ⭐ YILDIZ */
+.star{position:fixed;width:2px;height:2px;background:#fff;opacity:.8;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* 💖 KALP */
+.heart{position:fixed;bottom:-30px;animation:floatUp linear forwards;}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-120vh) translateX(var(--x));opacity:0}}
+
+/* ORTA KART */
+.container{
+  max-width:900px;
+  margin:60px auto;
+  padding:40px;
+  text-align:center;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(14px);
+  border-radius:28px;
+  box-shadow:0 0 45px rgba(255,105,180,.45);
+}
+
+.hidden{display:none}
+h1{color:#ff6b9c;margin-bottom:20px}
+audio{width:100%;margin:20px 0}
+
+/* BUTONLAR */
+.buttons{display:flex;gap:25px;justify-content:center;margin-top:30px}
+button{
+  padding:16px 40px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition:.3s;
+}
+#yesBtn{background:linear-gradient(135deg,#ff6b9c,#ff9ecf);color:#fff;box-shadow:0 0 25px rgba(255,105,180,.7);}
+#noBtn{background:transparent;border:2px solid #fff;color:#fff;}
+
+/* EVET MESAJI */
+.loveMsg{
+  font-family:'Dancing Script',cursive;
+  font-size:2.2rem;
+  color:#ffd1e3;
+  margin-top:30px;
+  animation:fadeIn 1s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+/* MEKTUP */
+.letter{
+  padding:35px;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
+  border-radius:22px;
+  font-family:'Dancing Script',cursive;
+  font-size:1.5rem;
+  line-height:2;
+  color:#ffe6f0;
+  text-align:left;
+}
+
+/* GALERİ */
+.gallery{
+  display:flex;
+  gap:22px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+.photo{
+  width:180px;height:240px;
+  padding:6px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#ff6b9c,#ffd1e3);
+  box-shadow:0 0 30px rgba(255,105,180,.7);
+  overflow:hidden;
+  transition:.4s;
+  cursor:pointer;
+}
+.photo:hover{transform:scale(1.1)}
+.photo img{
+  width:100%;height:100%;
+  object-fit:cover;
+  border-radius:18px;
+  transition:.5s;
+}
+.photo:hover img{transform:scale(1.2)}
+
+.bigBtn{
+  margin-top:40px;
+  padding:20px 55px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:45px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff6b9c,#ff9ecf);
+  color:#fff;
+  box-shadow:0 0 35px rgba(255,105,180,.9);
+}
+
+.countdown{font-size:3rem;color:#ff9ecf;margin-top:20px}
+.secret{margin-top:25px;font-size:.95rem;opacity:0;transition:1s;color:#ffd1e3}
+
+/* MODAL */
+.modal{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.85);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.modal.active{opacity:1;pointer-events:auto;}
+.modal-content{
+  background:rgba(255,255,255,.08);
+  padding:30px;
+  border-radius:28px;
+  max-width:600px;
+  text-align:left;
+  color:#fff;
+  font-family:'Dancing Script',cursive;
+  font-size:1.3rem;
+  line-height:1.9;
+  position:relative;
+}
+.modal-close{
+  position:absolute;top:10px;right:15px;
+  cursor:pointer;font-size:1.5rem;color:#fff;
+  font-weight:bold;
+}
+
+textarea{
+  width:100%;
+  height:100px;
+  border-radius:15px;
+  border:none;
+  padding:12px;
+  font-size:1rem;
+  margin-bottom:12px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* YILDIZ */
+for(let i=0;i<180;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  document.body.appendChild(s);
+}
+
+/* KALP */
+function heartBoom(count=30){
+  for(let i=0;i<count;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(16+Math.random()*20)+"px";
+    h.style.animationDuration=(4+Math.random()*3)+"s";
+    h.style.setProperty("--x",(Math.random()*120-60)+"px");
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  }
+}
+
+/* TİTREŞİM */
+function vibrate(){if(navigator.vibrate) navigator.vibrate([200,100,200]);}
+
+/* HAYIR */
+let noCount=0,ys=1,ns=1;
+function noAnswer(){
+  noCount++;
+  ys+=0.25;
+  ns-=0.2;
+  yesBtn.style.transform=`scale(${ys})`;
+  noBtn.style.transform=`scale(${ns})`;
+  if(noCount>=4) noBtn.style.display="none";
+}
+
+/* EVET */
+function yesAnswer(){
+  vibrate();
+  heartBoom(50);
+  loveText.classList.remove("hidden");
+  setTimeout(()=>{
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+    window.scrollTo(0,0);
+  },2000);
+}
+
+/* SAYFA 3 */
+function goNext(){
+  vibrate();
+  page2.classList.add("hidden");
+  page3.classList.remove("hidden");
+  window.scrollTo(0,0);
+  startCountdown();
+}
+
+/* SAYFA 4 */
+function goNext4(){
+  vibrate();
+  page3.classList.add("hidden");
+  page4.classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+/* GERİ SAYIM */
+function startCountdown(){
+  let c=5;
+  cd.innerText=c;
+  let t=setInterval(()=>{
+    c--;
+    cd.innerText=c;
+    if(c===0){
+      clearInterval(t);
+      cd.innerText="💍 Sonsuza kadar 💍";
+      heartBoom(60);
+      secret.style.opacity=1;
+    }
+  },1000);
+}
+
+/* FOTO MODAL */
+function openPhotoModal(imgSrc, text){
+  document.getElementById("photoModalImg").src=imgSrc;
+  document.getElementById("photoModalText").innerHTML=text;
+  document.getElementById("photoModal").classList.add("active");
+}
+function closePhotoModal(){document.getElementById("photoModal").classList.remove("active");}
+
+/* MESAJ MODAL */
+function openModal(){document.getElementById("modal").classList.add("active");}
+function closeModal(){document.getElementById("modal").classList.remove("active");}
+function sendMessage(){
+  let msg=document.getElementById("userMsg").value;
+  if(msg.trim()==="") return;
+  alert("Mesajın gönderildi: \n\n"+msg);
+  document.getElementById("userMsg").value="";
+  closeModal();
+}
+</script>
+
+<!-- SAYFA 1 -->
+<div class="container" id="page1">
+  <h1>Veysel ❤️ Elif</h1>
+
+  <audio controls autoplay loop>
+    <source src="Shawty - Shawty (Kabul Olan Tek Duamsın) (Official Video) [LUbKWobFysg].mp3">
+  </audio>
+
+  <h2>Beni seviyor musun? 💕</h2>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="yesAnswer()">Evet 💗</button>
+    <button id="noBtn" onclick="noAnswer()">Hayır…</button>
+  </div>
+
+  <div id="loveText" class="loveMsg hidden">
+    Biliyordumm 😌💖 <br> ben de seni çooookkk seeviiiyorummmm
+  </div>
+</div>
+
+<!-- SAYFA 2 -->
+<div class="container hidden" id="page2">
+  <div class="letter">
+    Öncelikle şunu söylemek isterim seni her şeyden ve herkesten daha çok seviyorum.
+    En güzel anımı seninle yaşıyorum, yanında huzur buluyorum.<br><br>
+    Bugün biraz tartıştık… ikimizin de haksız olduğu taraflar var.
+    Daha fazla birbirimizi kırmaya gerek yok.<br><br>
+    Ben her şeye rağmen senden özür dilerim.
+    Seni kırdığım, üzdüğüm için…<br><br>
+    Seniiiiii çoookkk amaaa çoookkk seeviiyoorummmmm 🤍🫶🏻❤️‍🔥💝💖💕
+  </div>
+
+  <div class="gallery">
+    <div class="photo" onclick="openPhotoModal('IMG-20260129-WA0003.jpg','1. Fotoğraf')"><img src="IMG-20260129-WA0003.jpg"></div>
+    <div class="photo" onclick="openPhotoModal('IMG-20260129-WA0004.jpg','2. Fotoğraf')"><img src="IMG-20260129-WA0004.jpg"></div>
+    <div class="photo" onclick="openPhotoModal('IMG-20260129-WA0005.jpg','3. Fotoğraf')"><img src="IMG-20260129-WA0005.jpg"></div>
+    <div class="photo" onclick="openPhotoModal('IMG-20260129-WA0006.jpg','4. Fotoğraf')"><img src="IMG-20260129-WA0006.jpg"></div>
+  </div>
+
+  <button class="bigBtn" onclick="goNext()">Bana Bas 💖</button>
+</div>
+
+<!-- SAYFA 3 -->
+<div class="container hidden" id="page3">
+  <h1>👶💍 İlerideki Çocuklarımız 💍👶</h1>
+
+  <div class="letter" style="text-align:center">
+    Seninle hemen evlenip çocuklarım olmasını istiyorum bitanem.
+    🤍🫶🏻❤️‍🔥💝🤪💞
+  </div>
+
+  <div class="countdown" id="cd"></div>
+
+  <div class="gallery">
+    <div class="photo" onclick="openPhotoModal('IMG_20260130_231022_894.jpg','1. Fotoğraf')"><img src="IMG_20260130_231022_894.jpg"></div>
+    <div class="photo" onclick="openPhotoModal('IMG_20260130_231028_801.jpg','2. Fotoğraf')"><img src="IMG_20260130_231028_801.jpg"></div>
+  </div>
+
+  <div class="secret" id="secret">
+    Bu site sadece senin için yapıldı… 💗
+  </div>
+
+  <button class="bigBtn" onclick="goNext4()">Devam Et 💖</button>
+</div>
+
+<!-- SAYFA 4 -->
+<div class="container hidden" id="page4">
+  <h1>BERABER ANILARIMIZ… 💌</h1>
+
+  <div class="letter">
+    10 TEMMUZ Tarih: Bitanem biz 10 temmuza kadar flörtleşiyorduk,  
+    o zamanlar bile çok güzeldi. 10 temmuz - 11 temmuz gecesi sana açılmıştım  
+    ve istediğim cevabı almıştım. O günden itibaren 7 aydır seni çok seviyorum, sevmeye de devam edeceğim.
+  </div>
+
+  <div class="gallery">
+    <div class="photo" onclick="openPhotoModal('Screenshot_20260130_232536_Instagram.jpg','17 Aralık, ilk öpüştüğümüz gün. Çok mutluydum, garip hissettim.')">
+      <img src="Screenshot_20260130_232536_Instagram.jpg">
+    </div>
+    <div class="photo" onclick="openPhotoModal('Screenshot_20260130_232627_Instagram.jpg','25 Aralık, McDonalds’a gitmiştik. Çok eğlendik.')">
+      <img src="Screenshot_20260130_232627_Instagram.jpg">
+    </div>
+  </div>
+
+  <button class="bigBtn" onclick="openModal()">Geleceğe Mesaj Gönder 💌</button>
+</div>
+
+<!-- FOTO MODAL -->
+<div class="modal" id="photoModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closePhotoModal()">×</span>
+    <img id="photoModalImg" src="" style="width:100%;border-radius:18px;margin-bottom:12px">
+    <p id="photoModalText"></p>
+  </div>
+</div>
+
+<!-- MESAJ MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">×</span>
+    <h2>Mesajını yaz 💌</h2>
+    <textarea id="userMsg" placeholder="Mesajını buraya yaz…"></textarea>
+    <button onclick="sendMessage()">Gönder</button>
+  </div>
+</div>
+
+</body>
+</html>
